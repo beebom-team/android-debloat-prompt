@@ -258,6 +258,8 @@ Go to **Settings → Developer options** and turn off the switch at the top. Thi
 
 ## How to undo
 
+**Undo with an AI (checks each step, asks first):** if you used [PROMPT_v3.md](PROMPT_v3.md), open `cleanup_run/rollback_prompt.md` (the run saves it for you) or use the standalone [PROMPT_rollback.md](PROMPT_rollback.md). Paste it into an AI that can run commands, in the folder that contains `cleanup_run/`. It reads your undo file, shows what it would put back, waits for your OK, restarts once and tests. Apps marked † can't be restored from the phone; reinstall them from the Play Store.
+
 **Undo everything:** connect the phone with USB debugging on, open a terminal in the folder with the undo files, and run:
 
 - **Windows (PowerShell):** `.\rollback.bat` (in Command Prompt, just `rollback.bat`)

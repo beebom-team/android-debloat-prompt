@@ -41,6 +41,11 @@
 - If the phone does not boot: retry `rollback.sh` until `pm` answers; never choose "Wipe data" in recovery without asking.
 - SDK 24-28 fall-backs for the health check, SDK 30+ only for the `restricted` bucket.
 
+## Rollback
+- Each v3 run now ends by saving `cleanup_run/rollback_prompt.md`, a filled-in copy of the rollback prompt embedded at the end of PROMPT_v3.md.
+- [PROMPT_rollback.md](../PROMPT_rollback.md) is the same prompt for standalone use. It reads `rollback.sh` / `rollback.bat` and `removal_log.csv`, checks the phone model, shows a table of what it would undo, waits for approval, applies in batches with health checks, restarts once and reports. It only runs undo lines from a short allowed list and never uses `adb install` (apps marked † go back via Play Store).
+- It has not yet been run end to end on a phone; the undo files from both test runs were checked against the allowed list.
+
 ## Structure
 - The review page template is embedded at the end of PROMPT_v3.md, as in v2, so the prompt can be copied from one page.
 - Phase 4 tells the agent to fill only the `DATA` object with a script.
