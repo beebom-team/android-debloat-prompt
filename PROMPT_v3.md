@@ -2,7 +2,7 @@
 
 > 🧪 **Experimental.** Built on [PROMPT_v2.md](PROMPT_v2.md) (contributed by [@kasim393](https://github.com/kasim393)). v3 was run on two phones: an OPPO Reno13 5G (CPH2689, MediaTek) and a OnePlus Nord 5 (CPH2707, Qualcomm), both on ColorOS-based 16.0.5 and Android 16. OPPO and OnePlus are the deepest section; the Xiaomi, vivo, Huawei/Honor and Transsion sections are hints from the community list and have not been run on those phones. The main, more widely tested prompt is [PROMPT.md](PROMPT.md).
 >
-> ⚠️ Copy it only from this page (github.com/frontendfixer/android-debloat-prompt).
+> ⚠️ Copy it only from this page (github.com/beebom-team/android-debloat-prompt).
 
 Copy everything from "You are my careful Android helper" to the end (including the REVIEW PAGE TEMPLATE) into an AI assistant that can run commands (Claude Code, Codex CLI, Gemini CLI or similar). Chat-only AIs also work: they give you one command at a time and skip the review page.
 

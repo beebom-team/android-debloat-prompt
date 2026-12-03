@@ -2,7 +2,7 @@
 
 > 🧪 **Experimental.** Companion to [PROMPT_v3.md](PROMPT_v3.md). Use it later to undo what a cleanup run changed, from the `cleanup_run/` folder that run created (`rollback.sh` or `rollback.bat`, and `removal_log.csv`). It has been written to the same safety rules as v3 but has not yet been run end to end on a phone.
 >
-> ⚠️ Copy it only from this page (github.com/frontendfixer/android-debloat-prompt).
+> ⚠️ Copy it only from this page (github.com/beebom-team/android-debloat-prompt).
 
 Run it from the computer that has the `cleanup_run/` folder, with the same phone connected and USB debugging on. Open an AI that can run commands (Claude Code, Codex CLI, Gemini CLI or similar) in the folder that contains `cleanup_run/`, then paste everything below the line. The RUN FACTS block can stay as it is: the AI reads those facts from the files. Each v3 cleanup run also saves a filled-in copy as `cleanup_run/rollback_prompt.md`.
 
