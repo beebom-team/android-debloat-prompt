@@ -16,6 +16,8 @@ The AI reads your phone over a USB cable and checks every app against the commun
 
 🧪 **Experimental:** [PROMPT_v2.md](PROMPT_v2.md) is a shorter, community-contributed version that shows one clickable review page with checkboxes instead of a text list. It has been tested on fewer phones (vivo and Motorola) than PROMPT.md; if you're unsure, use PROMPT.md.
 
+🧪 **Experimental:** [PROMPT_v3.md](PROMPT_v3.md) builds on v2 for phones with heavy skins. It adds a protected-app list per brand, disable-first for system apps, a China-ROM mode for phones without Google services, storage triage for nearly-full phones, and a test for background restriction. It was run on two phones, an OPPO Reno13 5G and a OnePlus Nord 5 (both ColorOS-based 16.0.5, Android 16), so OPPO and OnePlus are covered in the most detail; the Xiaomi, vivo, Huawei/Honor and Transsion sections are untested hints. Use it with an AI that can run commands (Step 4, Option A). [Results](#experimental-v3-results), [what changed](docs/v3-changes.md), case studies for the [Reno13](docs/oppo-reno13-case-study.md) and the [Nord 5](docs/oneplus-nord5-case-study.md).
+
 > ⚠️ **Copy the prompt only from this page** (github.com/beebom-team/android-debloat-prompt). Don't use copies forwarded on WhatsApp, Telegram or other sites. A changed prompt could make the AI remove the wrong apps.
 
 ### Quick start
@@ -53,6 +55,17 @@ At the end, the AI gives you a **before/after report** with measured numbers. Re
 | OPPO K14 5G | 22 / 29 | 276 MB | 2.4 GB |
 
 Your numbers will differ. They come from your phone.
+
+### Experimental v3 results
+
+These two runs used [PROMPT_v3.md](PROMPT_v3.md), not PROMPT.md. Numbers are measured on the phone. Most of the whole-phone RAM drop comes from the restart, so the table also shows the RAM held by the apps that were actually turned off.
+
+| Phone | Uninstalled / disabled | Refused | RAM held by turned-off apps | Storage |
+|---|---|---|---|---|
+| OPPO Reno13 5G (ColorOS 16.0.5) | 3 / 23 | 3 | about 89 MB | 2.1 GB less used (includes normal cache cleanup at the restart) |
+| OnePlus Nord 5 (OxygenOS/ColorOS 16.0.5) | 4 / 12 (+11 apps limited in the background) | 3 | about 98 MB | 5.7 GB from one removed app; the rest of a larger drop was files the owner deleted |
+
+On both phones ColorOS refused `cmd appops set` for background limits. A fallback (`am set-standby-bucket`) worked on the Nord 5 but was reset by the restart, so v3 applies it after the restart and treats it as temporary. See the [case studies](docs/oneplus-nord5-case-study.md).
 
 ### Before and after: REDMI Note 17
 
@@ -245,6 +258,8 @@ Go to **Settings → Developer options** and turn off the switch at the top. Thi
 
 ## How to undo
 
+**Undo with an AI (checks each step, asks first):** if you used [PROMPT_v3.md](PROMPT_v3.md), open `cleanup_run/rollback_prompt.md` (the run saves it for you) or use the standalone [PROMPT_rollback.md](PROMPT_rollback.md). Paste it into an AI that can run commands, in the folder that contains `cleanup_run/`. It reads your undo file, shows what it would put back, waits for your OK, restarts once and tests. Apps marked † can't be restored from the phone; reinstall them from the Play Store.
+
 **Undo everything:** connect the phone with USB debugging on, open a terminal in the folder with the undo files, and run:
 
 - **Windows (PowerShell):** `.\rollback.bat` (in Command Prompt, just `rollback.bat`)
@@ -285,6 +300,8 @@ If an app store was muted, or an app's pop-ups were blocked, the exact restore l
 | `top_before.txt` / `thermal_before.txt` / `cpufreq_before.txt` | Which apps were using the processor, the phone's heat status and CPU speeds |
 | `dexopt_before.txt` / `launch_before.txt` / `launch_after.txt` | How many apps were optimized, and app launch times (only if you chose Optimize) |
 
+[PROMPT_v3.md](PROMPT_v3.md) saves everything in a `cleanup_run/` folder instead (the same undo and log files, plus `review.html`, a clickable review page). Open `review.html` in a browser, tick what you want, press **Copy choices** and paste the result into the chat.
+
 Keep the folder. Your undo files are in it.
 
 ---
@@ -318,6 +335,10 @@ Keep the folder. Your undo files are in it.
 | An ad or "recommended apps" page appears every time you install an app (OPPO, realme, OnePlus, vivo, iQOO, Xiaomi) | On OPPO / realme / OnePlus the page comes from App Market. After the restart, the AI opens App Market's settings and turns off **"Security test for apps not from App Market"** (this stops the ad page) and **"Hot apps & hot games"** for you, then removes the sponsored **"Apps"** and **"Games"** tiles from your home screen (turning the switch off doesn't remove the ones already there). If it can't (for example, your phone isn't in English), it asks you to do it: switch them off in App Market → Settings, then long-press each tile and choose **Remove**. On vivo / iQOO it comes from i Manager, which must stay: in its settings, turn off the security check on installation and recommendations. On Xiaomi: **Security → Settings → Receive recommendations** off |
 | A "Games", "Hot Apps" or "Hot Games" folder on the home screen is full of apps that aren't installed (for example on Motorola, vivo or realme) | Those are shortcuts that download an app when tapped. The prompt removes the apps that put them there, so no new ones appear. On Motorola, the "Games" folder ("Game picks", "Play without downloading") comes from Moto Smart Feed, which the prompt now switches off. Don't tap "Agree and continue" on its recommendations pop-up. The folder itself is only icons: long-press it and choose **Remove**. On vivo / iQOO, the AI turns off **"Create Apps on the home screen"** and **"Create Games on the home screen"** in V-Appstore's settings, which removes the "Apps" and "Games" tiles. On OPPO / realme / OnePlus it removes the tiles itself |
 | A preinstalled app store (V-Appstore, App Market, GetApps, Galaxy Store, Indus Appstore) keeps sending notifications | Every store that stays on the phone gets its notification permission revoked and locked, so it can't send notifications or ask again (tested on vivo with Android 16). If one still does, turn it off in **Settings → Apps → (the store) → Notifications** |
+| `SecurityException ... MANAGE_APP_OPS_MODES` when stopping an app in the background (OPPO / OnePlus ColorOS 16) | The phone doesn't let ADB change background permissions. Nothing broke. [PROMPT_v3.md](PROMPT_v3.md) tries a weaker fallback (`am set-standby-bucket`), which limits background jobs and is reset by a restart or when you open the app, so it is applied after the restart. For a lasting limit use **Settings → search "Auto launch" or "App battery management"** |
+| `Package ... new state: default` after a disable command | The phone refused to disable the app, even though the command printed no error. The package is not in the disabled list. Nothing broke. Seen on ColorOS with HeyTap Mobile Services, Quick Games and Shelf; it varies by phone |
+| `Job cancelled` from `cmd package bg-dexopt-job` | Android only runs that job when the phone is idle and charging. Leave the phone on the charger with the screen off; it also runs by itself overnight. No speed-up is claimed until launch times are measured before and after |
+| The phone is almost full but removing apps frees little | Preinstalled apps keep their files on the system part of the phone. Check **Files → Internal storage** for big folders (for example a Google Takeout export or Downloads) and per-app cache and downloads under **Settings → Apps**. [PROMPT_v3.md](PROMPT_v3.md) lists the biggest ones for you but never deletes your files |
 | An app came back after a system update | Normal. Run the process again after big updates |
 | The phone is stuck on the logo after a restart | If `adb devices` still shows it, run the undo file. Otherwise, factory reset from recovery mode |
 
@@ -353,7 +374,7 @@ No. Option B works with the free versions of ChatGPT, Claude.ai and Gemini. On a
 Mostly. System apps are removed for your user profile only, and the undo files restore them. Apps marked † in the list (preinstalled "downloaded" apps such as partner games) are deleted completely; you reinstall those from the Play Store if you want them back.
 
 **Which phones does it work on?**
-Android 5 and newer from any brand. On Android 5 to 7, preinstalled system apps are disabled (Android 6–7) or hidden (Android 5) instead of uninstalled, so the undo file can always bring them back. On Android 17, the phone may refuse to uninstall any preinstalled system app without root (seen on a Motorola edge 70 fusion, a Samsung Galaxy M47 and an OPPO K14 5G). Those apps are disabled instead, which frees RAM but not storage; the storage freed on those phones (1.8–2.4 GB) came from uninstalling preinstalled partner apps and games. The prompt detects Samsung One UI, Xiaomi MIUI/HyperOS, OPPO ColorOS, realme UI, OnePlus OxygenOS, vivo Funtouch/OriginOS, Huawei EMUI and Honor MagicOS, and uses brand-specific knowledge where the UAD-ng list has gaps. It hasn't been tested on OnePlus, Nothing or Pixel phones yet (Pixel and Nothing phones come with very little bloatware anyway). If you try it on one, please [report your phone](#report-your-phone).
+Android 5 and newer from any brand. On Android 5 to 7, preinstalled system apps are disabled (Android 6–7) or hidden (Android 5) instead of uninstalled, so the undo file can always bring them back. On Android 17, the phone may refuse to uninstall any preinstalled system app without root (seen on a Motorola edge 70 fusion, a Samsung Galaxy M47 and an OPPO K14 5G). Those apps are disabled instead, which frees RAM but not storage; the storage freed on those phones (1.8–2.4 GB) came from uninstalling preinstalled partner apps and games. The prompt detects Samsung One UI, Xiaomi MIUI/HyperOS, OPPO ColorOS, realme UI, OnePlus OxygenOS, vivo Funtouch/OriginOS, Huawei EMUI and Honor MagicOS, and uses brand-specific knowledge where the UAD-ng list has gaps. PROMPT.md hasn't been tested on OnePlus, Nothing or Pixel phones yet (Pixel and Nothing phones come with very little bloatware anyway); the experimental [PROMPT_v3.md](PROMPT_v3.md) was run on a OnePlus Nord 5. If you try it on one, please [report your phone](#report-your-phone).
 
 ---
 
