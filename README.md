@@ -14,8 +14,6 @@ The AI reads your phone over a USB cable and checks every app against the commun
 
 **➡️ The prompt is in [PROMPT.md](PROMPT.md).**
 
-🧪 **Experimental:** [PROMPT_v2.md](PROMPT_v2.md) is a shorter, community-contributed version that shows one clickable review page with checkboxes instead of a text list. It has been tested on fewer phones (vivo and Motorola) than PROMPT.md; if you're unsure, use PROMPT.md.
-
 > ⚠️ **Copy the prompt only from this page** (github.com/beebom-team/android-debloat-prompt). Don't use copies forwarded on WhatsApp, Telegram or other sites. A changed prompt could make the AI remove the wrong apps.
 
 ### Quick start
