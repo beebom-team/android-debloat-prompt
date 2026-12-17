@@ -16,6 +16,11 @@ The AI reads your phone over a USB cable and checks every app against the commun
 
 > ⚠️ **Copy the prompt only from this page** (github.com/beebom-team/android-debloat-prompt). Don't use copies forwarded on WhatsApp, Telegram or other sites. A changed prompt could make the AI remove the wrong apps.
 
+### What's new
+- **18 Dec 2026:** safer on vivo phones and on Jio. The AI now keeps Control Center, the navigation buttons, VoLTE calling, the secure keyboard UPI apps use for your PIN, and caller-ID pop-ups working. It keeps YouTube, Maps, Gmail, Drive and Photos out of "Recommended", shows a "Check these first" line above that list, and makes sure no app is in two lists ([#6](https://github.com/beebom-team/android-debloat-prompt/issues/6)). What was learned on an OPPO Reno13 5G and a OnePlus Nord 5 with ColorOS 16 is built in, thanks to @frontendfixer ([#7](https://github.com/beebom-team/android-debloat-prompt/pull/7)). The shorter experimental PROMPT_v2.md was removed: PROMPT.md is now the only prompt.
+
+If you copied the prompt before 18 Dec 2026, copy it again. Its first line now shows its version date.
+
 ### Quick start
 1. Back up your phone and charge it above 50% ([Step 1](#step-1-back-up-your-phone)).
 2. Install ADB on your computer ([Step 2](#step-2-install-adb-on-your-computer)).
@@ -72,11 +77,11 @@ It is designed to be as safe as possible, but no tool can promise it works on ev
 
 - **Nothing is deleted from the phone's system.** Apps are removed only for your user profile (`pm uninstall --user 0`). For apps that are part of the system, the installation file stays on the phone, so they can be restored with one command or by a factory reset. The removed apps' own data and cache are deleted; that's what frees storage.
 - **Some preinstalled apps are really "downloaded" apps** (for example partner games, Mi Store or WPS Office on Xiaomi, or vivo Feedback, which lives in `/system/custom/app` on vivo phones). These are deleted completely, and the undo file can't bring them back; you reinstall them from the Play Store. The AI marks them with † in the list so you know before you approve.
-- **Apps you probably use are never in a "remove all" choice.** UAD-ng rates apps like WhatsApp, Netflix, Google Pay and Gmail as removable. The AI puts them in a separate "Probably yours" list and removes one only if you name it. The same goes for **UPI and banking apps** (Google Pay, BHIM, your bank's app), **government apps** (Sanchar Saathi, DigiLocker, UMANG, mAadhaar), **operator apps** (MyJio, Airtel Thanks, Vi) and **Truecaller**, even when they came preinstalled.
-- **Preinstalled partner apps and games do count as bloatware**, for example Candy Crush, Block Blast, GOGO Blast, Dailyhunt, Josh, ShareChat, Moj, Facebook, Instagram, Spotify, Snapchat, LinkedIn, ChatGPT, Amazon, Flipkart, Meesho, JioHotstar, a preinstalled Paytm or PhonePe, and every preloaded loan app. They are in "Recommended" and marked †, so you can leave out any you use.
+- **Apps you probably use are never in a "remove all" choice.** UAD-ng rates apps like WhatsApp, Netflix, Google Pay, YouTube, Maps and Gmail as removable. The AI puts them in a separate "Probably yours" list and removes one only if you name it. The same goes for **UPI and banking apps** (Google Pay, BHIM, your bank's app), **government apps** (Sanchar Saathi, DigiLocker, UMANG, mAadhaar), **operator apps** (MyJio, Airtel Thanks, Vi), even when they came preinstalled.
+- **Preinstalled partner apps and games do count as bloatware**, for example Candy Crush, Block Blast, GOGO Blast, Dailyhunt, Josh, ShareChat, Moj, Facebook, Instagram, Spotify, Snapchat, LinkedIn, ChatGPT, Amazon, Flipkart, Meesho, JioHotstar, a preinstalled Paytm, PhonePe or Truecaller (unless it's your caller-ID app), and every preloaded loan app. They are in "Recommended" and marked †, so you can leave out any you use.
 - **You approve every removal.** The AI stops and shows you a table first.
 - **An undo file is written first.** Before each removal, the AI adds the restore command to `rollback.bat` (Windows) and `rollback.sh` (Mac/Linux).
-- **Important apps are protected.** The AI is told never to touch your dialer, SMS app, keyboard, home screen, Play Store, Google Play services, camera, gallery, emergency alerts, security, or system update components.
+- **Important apps are protected.** The AI is told never to touch your dialer, SMS app, caller-ID app, keyboard (including the secure keyboard UPI apps use for your PIN), home screen, navigation buttons and Control Center, VoLTE and Wi-Fi calling, Play Store, Google Play services, camera, gallery, emergency alerts, security, or system update components.
 - **Numbers are measured, not guessed.** The AI must take every number in the report from a command it ran, or say "not measured".
 - **Only one restart.** The AI applies everything you approved, then restarts the phone once at the end and asks you to test calls, SMS, camera and other basics. If something broke, it undoes the newest group first.
 
@@ -89,7 +94,7 @@ It is designed to be as safe as possible, but no tool can promise it works on ev
 - **Everything happens between your computer and your phone,** over the USB cable. The prompt doesn't upload anything by itself.
 - **The AI you use sees what the commands show:** your phone's brand, model, Android version and its list of installed apps. If you use an online AI, this goes to that AI company like any other chat message.
 - **Your name and your phone's serial number are kept out.** The prompt tells the AI never to repeat them in the chat or in any file it writes.
-- **Your messages, photos, contacts and passwords are never read.** The prompt only allows commands that read basic phone details, list apps, and measure storage, RAM and battery.
+- **Your messages, photos, contacts and passwords are never read.** The prompt only allows commands that read basic phone details, list apps, and measure storage, RAM and battery. On OPPO, realme, OnePlus, vivo and iQOO phones it also reads the app store's own settings screen, only to switch off its ad options.
 - **The only download** is the public UAD-ng app list from GitHub, when the AI can run commands itself (Option A).
 
 ---
@@ -209,7 +214,9 @@ When every approved change is done, the AI restarts the phone once. Unlock it, t
 
 - [ ] Unlock works (PIN, fingerprint, face)
 - [ ] The lock screen shows a normal wallpaper, with no stories or ads
+- [ ] Control Center (quick settings) opens, and the Back, Home and Recents buttons (or gestures) work
 - [ ] Make and receive a call
+- [ ] Caller ID still shows on an incoming call (if you use Truecaller or a similar app)
 - [ ] Send and receive an SMS
 - [ ] Mobile data and Wi-Fi
 - [ ] Bluetooth
@@ -218,7 +225,7 @@ When every approved change is done, the AI restarts the phone once. Unlock it, t
 - [ ] Notifications from a messaging app
 - [ ] Play Store opens and updates an app
 - [ ] Alarms
-- [ ] Banking or payment apps open (if one complains that Developer options is on, that's its own security check, not a problem; it opens again after [Step 8](#step-8-turn-off-usb-debugging))
+- [ ] Banking or payment apps open, and you can type your UPI PIN (if one complains that Developer options is on, that's its own security check, not a problem; it opens again after [Step 8](#step-8-turn-off-usb-debugging))
 - [ ] Settings → System update opens
 
 Tell the AI the result. If something broke, it undoes the newest group first (one extra restart each time) and narrows down which app caused it.
@@ -226,7 +233,7 @@ Tell the AI the result. If something broke, it undoes the newest group first (on
 ### Step 7: Read your report
 When everything works, the AI measures the phone again (no extra restart) and gives you `report.md` with:
 - **Apps:** how many were installed before and after (preinstalled and downloaded counted separately)
-- **Storage freed:** measured on the phone (an estimate per app is added only on phones that record app sizes; none of the 6 tested phones did)
+- **Storage freed:** measured on the phone (an estimate per app is added only on phones that record app sizes; none of the first 6 tested phones did)
 - **RAM freed:** the RAM the removed apps were using, plus the whole-phone before/after change (with a note that part of that change comes from the restart)
 - **What happened to Glance and each app store,** and how to turn off anything that could only be blocked
 - **App launch times** before and after, if you chose Optimize, and any app that was found hogging the processor or heating the phone
@@ -278,7 +285,7 @@ If an app store was muted, or an app's pop-ups were blocked, the exact restore l
 | `meminfo_before.txt` / `meminfo_after.txt` | RAM readings, including how much each app was using |
 | `uptime_before.txt` / `uptime_after.txt` | How long the phone had been on at each reading |
 | `df_before.txt` / `df_after.txt` | Storage readings |
-| `diskstats_before.txt` | Storage readings before removal. Some phones also list each app's size here; all 6 tested phones only recorded totals |
+| `diskstats_before.txt` | Storage readings before removal. Some phones also list each app's size here; the first 6 tested phones only recorded totals |
 | `battery_before.txt` | Battery level and temperature |
 | `top_before.txt` / `thermal_before.txt` / `cpufreq_before.txt` | Which apps were using the processor, the phone's heat status and CPU speeds |
 | `dexopt_before.txt` / `launch_before.txt` / `launch_after.txt` | How many apps were optimized, and app launch times (only if you chose Optimize) |
@@ -297,12 +304,13 @@ Keep the folder. Your undo files are in it.
 | `Failure [DELETE_FAILED_USER_RESTRICTED]` on Xiaomi | Turn on **USB debugging (Security settings)** in Developer options |
 | `Failure [not installed for 0]` | The app is already removed. Nothing to do |
 | `Failure [-1000]` on Xiaomi HyperOS | HyperOS protects some of Xiaomi's own apps (for example ShareMe, Scanner, Compass, Weather, Notes, Calculator, Screen Recorder). The app stays as it was. Nothing broke |
-| `Failure [DELETE_FAILED_INTERNAL_ERROR]` on OPPO / realme / OnePlus | The phone protects some of its own apps (for example App Market, Game Center, Instant Games). The app stays as it was. Nothing broke. For an app store, the AI automatically mutes it instead (on ColorOS 17 the phone can block muting too; then the AI offers to disable the store, and on a tested OPPO K14 App Market refused even that, so its own settings switches are used). vivo can also refuse with `DELETE_FAILED_USER_RESTRICTED`; it's handled the same way |
+| `Failure [DELETE_FAILED_INTERNAL_ERROR]` on OPPO / realme / OnePlus | The phone protects some of its own apps (for example App Market, Game Center, Instant Games). The app stays as it was. Nothing broke. For an app store, the AI automatically mutes it instead (on ColorOS 16 and 17 the phone can block muting too; then the AI offers to disable the store, and on a tested OPPO K14 App Market refused even that, so its own settings switches are used). vivo can also refuse with `DELETE_FAILED_USER_RESTRICTED`; it's handled the same way |
 | Many vivo / iQOO apps are refused (OriginOS) | On a tested OriginOS 6 phone, 15 of vivo's own apps were refused (for example V-Appstore, Jovi, vivoCloud, App Clone, Floating ball, Smart Vision). Nothing broke. The AI offers to disable them instead; the vivo Lock Screen Poster could be disabled this way |
 | `Failure [only root can delete system app for a particular user]` (Android 17) | On a tested Motorola edge 70 fusion, Samsung Galaxy M47 and OPPO K14 5G, all with Android 17, every preinstalled system app was refused this way; only preinstalled partner apps (marked †) could be uninstalled. Nothing broke. The AI offers to disable the rest instead. Disabled apps can't run, show ads or send notifications, so you get the RAM back but not the storage |
 | `Failure: package is non-disable` | The phone protects this app from being removed or disabled (tested on Motorola). Nothing broke. If it sends notifications, long-press one and turn them off |
 | `Shell cannot change component state for null to 3` | Two possible causes, both harmless: the app was already disabled before you started (nothing to do), or the phone protects it from being disabled (seen on Samsung One UI 8 / Android 16 with AR Emoji and Samsung Free, which were not disabled before). In the second case the AI offers to stop it running in the background instead |
 | `Cannot disable <app> no root permission` or `Cannot suspend <app>, no root permission` (vivo vOS / OriginOS) | The phone refuses to remove **and** to disable some of vivo's own apps (on a tested vivo V2356 with vOS 7, 18 apps such as vivo push service, Global search, Jovi, Floating ball and Game watch). Nothing broke. The AI stops them running in the background instead, which worked on all 18 |
+| After using an older copy of the prompt on a vivo phone, Control Center, the Recents button, calls or SMS on Jio, or the PIN keyboard in UPI apps stopped working | Older copies could put these vivo parts in "Recommended" ([#6](https://github.com/beebom-team/android-debloat-prompt/issues/6)). Connect the phone and run the undo file, or bring back just these by running `adb shell cmd package install-existing --user 0 <package>` for each: `com.vivo.upslide` (Control Center and Recents), `com.volte.config` and `com.mediatek.wfo.impl` (VoLTE and Wi-Fi calling), `com.vivo.secime.service` (PIN keyboard) and `com.vivo.daemonService`. Then restart the phone. On Android 6 or 7, run `adb shell pm enable --user 0 <package>` instead |
 | An app you removed still shows up in the app list (App Clone, Dual Apps, Second Space, Secure Folder, Private Space) | That's the copy in the other profile. The prompt counts only your main profile (`pm list packages --user 0`), so its numbers are correct |
 | V-Appstore's settings screen won't open from the computer (vivo vOS 7) | On vOS 7 that screen can't be opened by ADB. The AI opens V-Appstore through its icon instead, or asks you to switch off **"Create Apps on the home screen"** and **"Create Games on the home screen"** in V-Appstore → Manage → ⚙️ |
 | Animations reset to 1x after turning off Developer options | Many phones (tested: vivo) reset the Developer options animation speeds. Use **Settings → Accessibility → Remove animations** instead; it stays on |
@@ -351,7 +359,7 @@ No. Option B works with the free versions of ChatGPT, Claude.ai and Gemini. On a
 Mostly. System apps are removed for your user profile only, and the undo files restore them. Apps marked † in the list (preinstalled "downloaded" apps such as partner games) are deleted completely; you reinstall those from the Play Store if you want them back.
 
 **Which phones does it work on?**
-Android 5 and newer from any brand. On Android 5 to 7, preinstalled system apps are disabled (Android 6–7) or hidden (Android 5) instead of uninstalled, so the undo file can always bring them back. On Android 17, the phone may refuse to uninstall any preinstalled system app without root (seen on a Motorola edge 70 fusion, a Samsung Galaxy M47 and an OPPO K14 5G). Those apps are disabled instead, which frees RAM but not storage; the storage freed on those phones (1.8–2.4 GB) came from uninstalling preinstalled partner apps and games. The prompt detects Samsung One UI, Xiaomi MIUI/HyperOS, OPPO ColorOS, realme UI, OnePlus OxygenOS, vivo Funtouch/OriginOS, Huawei EMUI and Honor MagicOS, and uses brand-specific knowledge where the UAD-ng list has gaps. It hasn't been tested on OnePlus, Nothing or Pixel phones yet (Pixel and Nothing phones come with very little bloatware anyway). If you try it on one, please [report your phone](#report-your-phone).
+Android 5 and newer from any brand. On Android 5 to 7, preinstalled system apps are disabled (Android 6–7) or hidden (Android 5) instead of uninstalled, so the undo file can always bring them back. On Android 17, the phone may refuse to uninstall any preinstalled system app without root (seen on a Motorola edge 70 fusion, a Samsung Galaxy M47 and an OPPO K14 5G). Those apps are disabled instead, which frees RAM but not storage; the storage freed on those phones (1.8–2.4 GB) came from uninstalling preinstalled partner apps and games. The prompt detects Samsung One UI, Xiaomi MIUI/HyperOS, OPPO ColorOS, realme UI, OnePlus OxygenOS, vivo Funtouch/OriginOS/vOS, Huawei EMUI and Honor MagicOS, and uses brand-specific knowledge where the UAD-ng list has gaps. It hasn't been tested on OnePlus, Nothing or Pixel phones yet, though what was learned on a OnePlus Nord 5 with an earlier experimental version is built in (Pixel and Nothing phones come with very little bloatware anyway). If you try it on one, please [report your phone](#report-your-phone).
 
 ---
 
@@ -359,7 +367,7 @@ Android 5 and newer from any brand. On Android 5 to 7, preinstalled system apps 
 
 Tried it? Tell us how it went, especially on a brand or model that isn't in the results table yet. Every report helps the prompt handle more phones.
 
-**[➡️ Report your phone](https://github.com/beebom-team/android-debloat-prompt/issues/new?template=phone-report.yml)** (needs a free GitHub account). Include the phone model, Android version, which step had a problem (if any), and the before/after table from your `report.md`. Don't paste your name, phone number or the phone's serial number.
+**[➡️ Report your phone](https://github.com/beebom-team/android-debloat-prompt/issues/new?template=phone-report.yml)** (needs a free GitHub account). Include the phone model, Android version, the prompt version (the first line of the prompt), which step had a problem (if any), and the before/after table from your `report.md`. Don't paste your name, phone number or the phone's serial number.
 
 ---
 
