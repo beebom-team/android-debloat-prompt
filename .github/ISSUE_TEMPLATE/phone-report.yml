@@ -18,9 +18,15 @@ body:
     id: android
     attributes:
       label: Android version and skin
-      placeholder: e.g. Android 16, HyperOS 3 / One UI 9 / realme UI 7
+      placeholder: e.g. Android 16, HyperOS 3 / One UI 9 / realme UI 7 / ColorOS 16 / Funtouch OS 15
     validations:
       required: true
+  - type: input
+    id: prompt_version
+    attributes:
+      label: Prompt version
+      description: The date on the first line of the prompt you copied. Leave it empty if your copy has no version line (it is older than 18 Dec 2026).
+      placeholder: e.g. 2026-12-18
   - type: dropdown
     id: ai
     attributes:
@@ -30,6 +36,8 @@ body:
         - Claude.ai (chat)
         - ChatGPT
         - Gemini
+        - Codex CLI
+        - Gemini CLI
         - Other
     validations:
       required: true
