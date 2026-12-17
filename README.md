@@ -17,6 +17,7 @@ The AI reads your phone over a USB cable and checks every app against the commun
 > ⚠️ **Copy the prompt only from this page** (github.com/beebom-team/android-debloat-prompt). Don't use copies forwarded on WhatsApp, Telegram or other sites. A changed prompt could make the AI remove the wrong apps.
 
 ### What's new
+- **18 Dec 2026, later:** the prompt is about 20% shorter (about 23,000 tokens instead of 29,000), so it fits more AI chats and leaves the AI more room for your phone's app list. The rules did not change. The phone test notes behind them moved to [docs/TESTED.md](docs/TESTED.md). The first line now reads `Prompt version: 2026-12-18.2`.
 - **18 Dec 2026:** safer on vivo phones and on Jio. The AI now keeps Control Center, the navigation buttons, VoLTE calling, the secure keyboard UPI apps use for your PIN, and caller-ID pop-ups working. It keeps YouTube, Maps, Gmail, Drive and Photos out of "Recommended", shows a "Check these first" line above that list, and makes sure no app is in two lists ([#6](https://github.com/beebom-team/android-debloat-prompt/issues/6)). What was learned on an OPPO Reno13 5G and a OnePlus Nord 5 with ColorOS 16 is built in, thanks to @frontendfixer ([#7](https://github.com/beebom-team/android-debloat-prompt/pull/7)). The shorter experimental PROMPT_v2.md was removed: PROMPT.md is now the only prompt.
 
 If you copied the prompt before 18 Dec 2026, copy it again. Its first line now shows its version date.
