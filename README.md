@@ -370,6 +370,13 @@ Tried it? Tell us how it went, especially on a brand or model that isn't in the 
 
 **[➡️ Report your phone](https://github.com/beebom-team/android-debloat-prompt/issues/new?template=phone-report.yml)** (needs a free GitHub account). Include the phone model, Android version, the prompt version (the first line of the prompt), which step had a problem (if any), and the before/after table from your `report.md`. Don't paste your name, phone number or the phone's serial number.
 
+## More prompts from Beebom
+
+Free copy-paste prompts in the same style, for your other devices:
+
+- **[Wi-Fi Router Optimizer Prompt](https://github.com/beebom-team/wifi-router-optimizer-prompt)**: measures your Wi-Fi and internet, then tunes your router's settings with your approval. Works with JioFiber, Airtel, TP-Link and any home router.
+- **[Windows Laptop Optimizer Prompt](https://github.com/beebom-team/windows-laptop-optimizer-prompt)**: checks and measures your Windows laptop, then speeds it up with safe changes you approve, and reports what improved.
+
 ---
 
 ## Credits

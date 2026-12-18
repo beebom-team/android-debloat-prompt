@@ -370,6 +370,13 @@ Samsung पर Glance का अपना कोई ऐप नहीं है�
 
 **[➡️ अपने फ़ोन की रिपोर्ट भेजें](https://github.com/beebom-team/android-debloat-prompt/issues/new?template=phone-report.yml)** (मुफ़्त GitHub अकाउंट चाहिए)। फ़ोन मॉडल, Android वर्ज़न, प्रॉम्प्ट का वर्ज़न (प्रॉम्प्ट की पहली लाइन), किस चरण में दिक्कत आई (अगर आई), और अपनी `report.md` की पहले/बाद वाली टेबल डालें। अपना नाम, फ़ोन नंबर या फ़ोन का सीरियल नंबर न डालें।
 
+## Beebom के और प्रॉम्प्ट
+
+इसी तरह के मुफ़्त कॉपी-पेस्ट प्रॉम्प्ट, आपके बाकी डिवाइस के लिए:
+
+- **[Wi-Fi राउटर ऑप्टिमाइज़र प्रॉम्प्ट](https://github.com/beebom-team/wifi-router-optimizer-prompt/blob/main/README.hi.md)**: Wi-Fi और इंटरनेट नापकर, आपकी मंज़ूरी से राउटर की सेटिंग ठीक करता है। JioFiber, Airtel, TP-Link और हर घरेलू राउटर पर।
+- **[Windows लैपटॉप ऑप्टिमाइज़र प्रॉम्प्ट](https://github.com/beebom-team/windows-laptop-optimizer-prompt/blob/main/README.hi.md)**: आपके Windows लैपटॉप को जाँचकर, आपकी मंज़ूरी वाले सुरक्षित बदलावों से तेज़ करता है।
+
 ---
 
 ## श्रेय
